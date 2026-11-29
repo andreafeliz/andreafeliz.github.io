@@ -22,6 +22,7 @@
   <meta property="og:image:alt" content="Andrea Feliz – Videographer and Graphic Designer in Vienna">
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="de_AT">
+  <meta property="og:locale:alternate" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Hide scroll-in content only when JavaScript is running -->
@@ -29,7 +30,7 @@
 
   <!-- Fonts are self-hosted (no requests to Google) -->
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=0.3.9">
+  <link rel="stylesheet" href="styles.css?v=0.4.1">
 
   <script type="application/ld+json">
   {
@@ -49,9 +50,13 @@
   </script>
 </head>
 <body>
-  <div class="lang-switch" role="group" aria-label="Language / Sprache">
-    <button type="button" data-lang="en" aria-pressed="true">EN</button>
-    <button type="button" data-lang="de" aria-pressed="false">DE</button>
+  <div class="lang-switch">
+    <button type="button" class="lang-switch__current" aria-expanded="false" aria-controls="lang-options" aria-label="Language: English. Change language">EN</button>
+    <div class="lang-switch__options" id="lang-options" role="group" aria-label="Languages">
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+      <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+    </div>
   </div>
 
   <div class="layout">
@@ -409,6 +414,7 @@
   </div>
 
   <script src="i18n-de.js?v=0.3.5"></script>
-  <script src="script.js?v=0.2.3"></script>
+  <script src="i18n-es.js?v=0.4"></script>
+  <script src="script.js?v=0.4"></script>
 </body>
 </html>

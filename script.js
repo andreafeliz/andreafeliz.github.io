@@ -17,9 +17,11 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* ---------- Language: English (written in the HTML) / German (i18n-de.js) ---------- */
+/* ---------- Language: English (written in the HTML), German (i18n-de.js), Spanish (i18n-es.js) ---------- */
 const I18N = (() => {
-  const DE = window.I18N_DE || {};
+  const DICTS = { de: window.I18N_DE || {}, es: window.I18N_ES || {} };
+  const LANGS = ["en", "de", "es"];
+  const NAMES = { en: "English", de: "Deutsch", es: "Español" };
   const metaDesc = document.querySelector('meta[name="description"]');
   // English strings used only by the script
   const EN_STR = {
@@ -46,23 +48,35 @@ const I18N = (() => {
 
   let lang = "en";
   const listeners = [];
-  const t = (key) => (lang === "de" && DE[key] != null ? DE[key] : EN_STR[key]);
+  const tr = (key) => (lang !== "en" && DICTS[lang][key] != null ? DICTS[lang][key] : null);
+  const t = (key) => tr(key) ?? EN_STR[key];
+
+  // Language switch: one circle with the current language; it opens downwards to show the other two
+  const sw = document.querySelector(".lang-switch");
+  const current = sw?.querySelector(".lang-switch__current");
+  const options = sw ? [...sw.querySelectorAll(".lang-switch__options [data-lang]")] : [];
+  const setOpen = (open) => {
+    if (!sw) return;
+    sw.classList.toggle("is-open", open);
+    current.setAttribute("aria-expanded", String(open));
+    options.forEach((b) => { b.tabIndex = open ? 0 : -1; });
+  };
 
   const apply = (next) => {
-    lang = next === "de" ? "de" : "en";
+    lang = LANGS.includes(next) ? next : "en";
     document.documentElement.lang = lang;
-    textNodes.forEach((n) => {
-      const de = DE[n.dataset.i18n];
-      n.innerHTML = lang === "de" && de != null ? de : n._en;
-    });
+    textNodes.forEach((n) => { n.innerHTML = tr(n.dataset.i18n) ?? n._en; });
     attrNodes.forEach((n) => n._attrs.forEach(({ attr, key, en }) => {
-      const de = DE[key];
-      n.setAttribute(attr, lang === "de" && de != null ? de.replace(/&amp;/g, "&") : en);
+      const v = tr(key);
+      n.setAttribute(attr, v != null ? v.replace(/&amp;/g, "&") : en);
     }));
     document.title = t("meta.title");
     if (metaDesc) metaDesc.content = t("meta.description");
-    document.querySelectorAll(".lang-switch [data-lang]").forEach((b) =>
-      b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    if (current) {
+      current.textContent = lang.toUpperCase();
+      current.setAttribute("aria-label", `Language: ${NAMES[lang]}. Change language`);
+      options.forEach((b) => { b.hidden = b.dataset.lang === lang; });
+    }
     listeners.forEach((fn) => fn(lang));
   };
 
@@ -70,17 +84,27 @@ const I18N = (() => {
   const fromUrl = new URLSearchParams(location.search).get("lang");
   let saved = null;
   try { saved = localStorage.getItem("lang"); } catch {}
-  const browserDe = (navigator.languages || [navigator.language || ""]).some((l) => /^de\b/i.test(l));
-  apply(fromUrl || saved || (browserDe ? "de" : "en"));
+  const browser = (navigator.languages || [navigator.language || ""])
+    .map((l) => l.slice(0, 2).toLowerCase()).find((l) => LANGS.includes(l));
+  apply(fromUrl || saved || browser || "en");
 
-  document.querySelectorAll(".lang-switch [data-lang]").forEach((b) =>
-    b.addEventListener("click", () => {
+  if (sw) {
+    setOpen(false);
+    current.addEventListener("click", () => setOpen(!sw.classList.contains("is-open")));
+    options.forEach((b) => b.addEventListener("click", () => {
       apply(b.dataset.lang);
       try { localStorage.setItem("lang", lang); } catch {}
       const url = new URL(location.href);
       url.searchParams.set("lang", lang);
       history.replaceState(null, "", url);
+      setOpen(false);
+      current.focus();
     }));
+    document.addEventListener("click", (e) => { if (!sw.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sw.classList.contains("is-open")) { setOpen(false); current.focus(); }
+    });
+  }
 
   return { t, get lang() { return lang; }, onChange: (fn) => listeners.push(fn) };
 })();
