@@ -173,6 +173,44 @@ const I18N = (() => {
   });
 })();
 
+/* ---------- Brands: one row per page, arrows to browse (never moves on its own) ---------- */
+(() => {
+  const grid = document.querySelector(".brands__grid");
+  const nav = document.querySelector(".brands__nav");
+  if (!grid || !nav) return;
+  const items = [...grid.children];
+  const count = nav.querySelector(".brands__count");
+  let page = 0;
+  const ROWS = 1;
+  const perPage = () => (parseInt(getComputedStyle(grid).getPropertyValue("--cols"), 10) || 6) * ROWS;
+
+  const render = () => {
+    const per = perPage();
+    const pages = Math.ceil(items.length / per);
+    if (pages <= 1) {
+      nav.hidden = true; grid.classList.remove("is-paged");
+      items.forEach((li) => { li.hidden = false; });
+      return;
+    }
+    nav.hidden = false; grid.classList.add("is-paged");
+    page = Math.min(page, pages - 1);
+    items.forEach((li, i) => { li.hidden = i < page * per || i >= (page + 1) * per; });
+    count.textContent = `${page + 1} / ${pages}`;
+  };
+
+  nav.querySelectorAll("[data-dir]").forEach((btn) => btn.addEventListener("click", () => {
+    const pages = Math.ceil(items.length / perPage());
+    const go = () => { page = (page + Number(btn.dataset.dir) + pages) % pages; render(); };
+    if (reduceMotion) return go();
+    grid.classList.add("is-fading");
+    setTimeout(() => { go(); grid.classList.remove("is-fading"); }, 180);
+  }));
+
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 120); });
+  render();
+})();
+
 /* ---------- Typewriter: job titles type, pause, erase, next ---------- */
 (() => {
   const el = document.querySelector(".typed");

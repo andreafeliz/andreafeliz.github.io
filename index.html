@@ -27,7 +27,7 @@
 
   <!-- Fonts are self-hosted (no requests to Google) -->
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=0.2.4">
 
   <script type="application/ld+json">
   {
@@ -102,14 +102,65 @@
           in German, English and Spanish.
         </p>
         <p class="reveal" data-i18n="about.p3">
-          Now that I speak German fluently, I want to get back into a <strong>creative team</strong> and work in
-          <strong>communication</strong> again. Got a role or a project in mind? <a href="#contact">Let’s talk.</a>
+          At Swarovski I learned to read an audience face to face and turn a brand into an experience. Now that I speak
+          German fluently, I want to bring that back into a <strong>creative team</strong> and work in
+          <strong>communication</strong> again.
         </p>
 
         <div class="stats">
           <div class="stat reveal"><span class="stat__num"><span data-count="40">0</span>+</span><span class="stat__label" data-i18n="stats.projects">Completed Projects</span></div>
           <div class="stat reveal"><span class="stat__num"><span data-count="7">0</span>+</span><span class="stat__label" data-i18n="stats.years">Years of Experience</span></div>
           <div class="stat reveal"><span class="stat__num"><span data-count="20">0</span>+</span><span class="stat__label" data-i18n="stats.clients">Happy Clients</span></div>
+        </div>
+        <!-- Brands card: hidden for now (Andrea’s choice). Remove the "hidden" attribute to show it again. -->
+        <div class="brands reveal" hidden>
+          <div class="brands__head">
+            <h3 class="brands__title" data-i18n="brands.title">Brands I’ve worked with</h3>
+            <div class="brands__nav" hidden>
+              <button type="button" class="brands__btn" data-dir="-1" aria-label="Previous brands" data-i18n-attr="aria-label:brands.prev">‹</button>
+              <span class="brands__count" aria-live="polite">1 / 1</span>
+              <button type="button" class="brands__btn" data-dir="1" aria-label="Next brands" data-i18n-attr="aria-label:brands.next">›</button>
+            </div>
+          </div>
+          <ul class="brands__grid">
+            <li><img src="assets/logos/clients/vuelingrace.svg" alt="Vueling Race" loading="lazy"></li>
+            <li><img src="assets/logos/clients/colacao.svg" alt="Cola Cao" loading="lazy"></li>
+            <li><img src="assets/logos/clients/calvo.svg" alt="Calvo" loading="lazy"></li>
+            <li><img src="assets/logos/clients/betsson.svg" alt="Betsson" loading="lazy"></li>
+            <li><img src="assets/logos/clients/williamhill.png" alt="William Hill" loading="lazy"></li>
+            <li><img src="assets/logos/clients/xunta.svg" alt="Xunta de Galicia" loading="lazy"></li>
+            <li><img src="assets/logos/clients/ayuntamientocoru.svg" alt="Concello da Coruña" loading="lazy"></li>
+            <li><img src="assets/logos/clients/btrading.svg" alt="Btrading" loading="lazy"></li>
+            <li><img src="assets/logos/clients/betmedia.svg" alt="Betmedia" loading="lazy"></li>
+            <li><img src="assets/logos/clients/bushido.svg" alt="Bushido Talent" loading="lazy"></li>
+            <li><img src="assets/logos/clients/caveira.svg" alt="Caveira" loading="lazy"></li>
+            <li><img src="assets/logos/clients/farogaming.svg" alt="Faro Gaming" loading="lazy"></li>
+            <li><img src="assets/logos/clients/betsfy.svg" alt="Betsfy" loading="lazy"></li>
+            <li><img src="assets/logos/clients/pretorfinance.svg" alt="Pretor Finance" loading="lazy"></li>
+            <li><img src="assets/logos/clients/rockincambre.svg" alt="Rock in Cambre" loading="lazy"></li>
+            <li><img src="assets/logos/clients/floresrock.svg" alt="Flores Rock" loading="lazy"></li>
+            <li><img src="assets/logos/clients/sientecoru.svg" alt="Siente Coruña" loading="lazy"></li>
+            <li><img src="assets/logos/clients/deporclinica.svg" alt="Deporclínica" loading="lazy"></li>
+            <li><img src="assets/logos/clients/vermuperegrino.svg" alt="Vermú Peregrino" loading="lazy"></li>
+            <li><img src="assets/logos/clients/suniva.svg" alt="Suniva" loading="lazy"></li>
+            <li><img src="assets/logos/clients/soyoliviamg.svg" alt="Soy Olivia MG" loading="lazy"></li>
+            <li><img src="assets/logos/clients/saldmarketing.svg" alt="Sal de Marketing" loading="lazy"></li>
+            <li><img src="assets/logos/clients/ikaudvi.svg" alt="IK Audiovisuais" loading="lazy"></li>
+            <li><img src="assets/logos/clients/ries22.svg" alt="RIES22" loading="lazy"></li>
+            <li><img src="assets/logos/clients/ithpro.png" alt="ITH Pro" loading="lazy"></li>
+            <li><img src="assets/logos/clients/psicobai.svg" alt="Psicobai" loading="lazy"></li>
+            <li><img src="assets/logos/clients/visionsd.svg" alt="Vision SD" loading="lazy"></li>
+            <li><img src="assets/logos/clients/intercentros.svg" alt="Intercentros" loading="lazy"></li>
+            <li><img src="assets/logos/clients/froitomar.svg" alt="Froitomar" loading="lazy"></li>
+            <li><img src="assets/logos/clients/koruneno.svg" alt="Koruñeno" loading="lazy"></li>
+            <li><img src="assets/logos/clients/fucc.svg" alt="FUCC" loading="lazy"></li>
+            <li><img src="assets/logos/clients/zonaobelisco.png" alt="Zona Obelisco" loading="lazy"></li>
+            <li><img src="assets/logos/clients/wakatakeg.png" alt="Wakatake G" loading="lazy"></li>
+            <li><img src="assets/logos/clients/vaidpeixe.svg" alt="Vai de Peixe" loading="lazy"></li>
+            <li><img src="assets/logos/clients/vales.svg" alt="Vales" loading="lazy"></li>
+            <li><img src="assets/logos/clients/ppbetanzos.svg" alt="PP Betanzos" loading="lazy"></li>
+            <li><img src="assets/logos/clients/ccoo.svg" alt="CCOO" loading="lazy"></li>
+          </ul>
         </div>
       </section>
 
@@ -360,7 +411,7 @@
     </main>
   </div>
 
-  <script src="i18n-de.js"></script>
-  <script src="script.js"></script>
+  <script src="i18n-de.js?v=0.2"></script>
+  <script src="script.js?v=0.2.3"></script>
 </body>
 </html>
