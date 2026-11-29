@@ -128,6 +128,7 @@ a { color: inherit; }
 .profile__meta { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 8px; }
 .profile__meta li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.4; color: var(--muted); }
 .profile__meta .ico { font-size: 15px; margin-top: .17em; color: #857f76; }
+.profile__meta .sep { display: inline-block; margin: 0 3px; font-size: 1.15em; line-height: 1; color: #857f76; }
 .profile__meta a { text-decoration: none; }
 .profile__meta a:hover { color: var(--accent); }
 

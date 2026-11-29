@@ -13,7 +13,7 @@ window.I18N_DE = {
   /* left column */
   "photo.alt": "Porträt von Andrea Feliz",
   "location": "Wien, Österreich",
-  "languages": "Spanisch, Galicisch (Muttersprache)<br>Deutsch C1 · Englisch C1",
+  "languages": "Spanisch, Galicisch (Muttersprache)<br>Deutsch C1 <span class=\"sep\" aria-hidden=\"true\">•</span> Englisch C1",
   "cta": "Lass uns reden!",
 
   /* about */
