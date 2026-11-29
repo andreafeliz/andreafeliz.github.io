@@ -123,6 +123,7 @@ window.I18N_DE = {
   "form.okMail": "Dein E-Mail-Programm sollte sich jetzt mit der fertigen Nachricht öffnen.",
   "form.sending": "Wird gesendet …",
   "form.okSent": "Danke! Deine Nachricht ist unterwegs – ich melde mich bald.",
+  "form.privacy": "Deine Nachricht wird über FormSubmit gesendet und nur verwendet, um dir zu antworten.",
   "form.fail": "Da ist etwas schiefgelaufen. Schreib mir bitte direkt an",
 
   /* footer */

@@ -4,13 +4,14 @@
 
 /*
  * CONTACT FORM
- * Leave FORM_ENDPOINT empty and the form opens the visitor's email app
- * with the message pre-filled, addressed to CONTACT_EMAIL.
- * To receive messages directly instead, create a free form at
- * https://formspree.io, then paste its endpoint here, e.g.
- *   const FORM_ENDPOINT = "https://formspree.io/f/abcdwxyz";
+ * Messages are sent directly through FormSubmit (formsubmit.co) and forwarded
+ * to CONTACT_EMAIL. The very first message triggers an activation email to that
+ * address; nothing is forwarded until the "Activate" link in it is clicked.
+ * After activation FormSubmit offers a random alias: you can replace the email
+ * in the URL below with it, e.g. "https://formsubmit.co/ajax/abc123def456".
+ * Leave FORM_ENDPOINT empty to go back to opening the visitor's email app.
  */
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/hello@andreafeliz.eu";
 const CONTACT_EMAIL = "hello@andreafeliz.eu";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -307,6 +308,7 @@ const I18N = (() => {
     if (!valid) { setNote(I18N.t("form.err"), "err"); return; }
 
     const data = Object.fromEntries(new FormData(form));
+    if (data._honey) return;   // hidden anti-spam field: only bots fill it in
 
     if (!FORM_ENDPOINT) {
       const subject = `${data.topic} — ${I18N.t("form.from")} ${data.name}`;
@@ -322,9 +324,15 @@ const I18N = (() => {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, _subject: `${data.topic} — ${I18N.t("form.from")} ${data.name}` }),
+        body: JSON.stringify({
+          ...data,
+          _subject: `${data.topic} — ${I18N.t("form.from")} ${data.name}`,
+          _template: "table",
+        }),
       });
-      if (!res.ok) throw new Error(res.status);
+      const reply = await res.json().catch(() => ({}));
+      // FormSubmit answers {"success":"true"} when the message was accepted
+      if (!res.ok || String(reply.success) !== "true") throw new Error(reply.message || res.status);
       form.reset();
       setNote(I18N.t("form.okSent"), "ok");
     } catch {
