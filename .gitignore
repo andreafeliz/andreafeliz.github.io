@@ -7,3 +7,6 @@ assets_src/
 
 # Local tooling (preview server config)
 .claude/
+
+# Original brief (contains links to private Drive folders)
+Promts.md
