@@ -1,0 +1,276 @@
+/* ============================================================
+   Andrea Feliz Calvo — CV interactions
+   ============================================================ */
+
+/*
+ * CONTACT FORM
+ * Leave FORM_ENDPOINT empty and the form opens the visitor's email app
+ * with the message pre-filled, addressed to CONTACT_EMAIL.
+ * To receive messages directly instead, create a free form at
+ * https://formspree.io, then paste its endpoint here, e.g.
+ *   const FORM_ENDPOINT = "https://formspree.io/f/abcdwxyz";
+ */
+const FORM_ENDPOINT = "";
+const CONTACT_EMAIL = "hello@andreafeliz.eu";
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- Language: English (written in the HTML) / German (i18n-de.js) ---------- */
+const I18N = (() => {
+  const DE = window.I18N_DE || {};
+  const metaDesc = document.querySelector('meta[name="description"]');
+  // English strings used only by the script
+  const EN_STR = {
+    "meta.title": document.title,
+    "meta.description": metaDesc ? metaDesc.content : "",
+    "roles": JSON.parse(document.querySelector(".typed")?.dataset.roles || "[]"),
+    "form.from": "from",
+    "form.err": "Please fill in your name, a valid email and a message.",
+    "form.okMail": "Your email app should open with the message ready to send.",
+    "form.sending": "Sending…",
+    "form.okSent": "Thanks! Your message is on its way — I’ll get back to you soon.",
+    "form.fail": "Something went wrong. Please email me directly at",
+  };
+  // Remember the English HTML/attributes so we can switch back
+  const textNodes = [...document.querySelectorAll("[data-i18n]")];
+  textNodes.forEach((n) => { n._en = n.innerHTML; });
+  const attrNodes = [...document.querySelectorAll("[data-i18n-attr]")];
+  attrNodes.forEach((n) => {
+    n._attrs = n.dataset.i18nAttr.split(";").map((pair) => {
+      const [attr, key] = pair.split(":").map((x) => x.trim());
+      return { attr, key, en: n.getAttribute(attr) };
+    });
+  });
+
+  let lang = "en";
+  const listeners = [];
+  const t = (key) => (lang === "de" && DE[key] != null ? DE[key] : EN_STR[key]);
+
+  const apply = (next) => {
+    lang = next === "de" ? "de" : "en";
+    document.documentElement.lang = lang;
+    textNodes.forEach((n) => {
+      const de = DE[n.dataset.i18n];
+      n.innerHTML = lang === "de" && de != null ? de : n._en;
+    });
+    attrNodes.forEach((n) => n._attrs.forEach(({ attr, key, en }) => {
+      const de = DE[key];
+      n.setAttribute(attr, lang === "de" && de != null ? de.replace(/&amp;/g, "&") : en);
+    }));
+    document.title = t("meta.title");
+    if (metaDesc) metaDesc.content = t("meta.description");
+    document.querySelectorAll(".lang-switch [data-lang]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    listeners.forEach((fn) => fn(lang));
+  };
+
+  // Initial language: ?lang=… in the URL, then the visitor's last choice, then the browser language
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch {}
+  const browserDe = (navigator.languages || [navigator.language || ""]).some((l) => /^de\b/i.test(l));
+  apply(fromUrl || saved || (browserDe ? "de" : "en"));
+
+  document.querySelectorAll(".lang-switch [data-lang]").forEach((b) =>
+    b.addEventListener("click", () => {
+      apply(b.dataset.lang);
+      try { localStorage.setItem("lang", lang); } catch {}
+      const url = new URL(location.href);
+      url.searchParams.set("lang", lang);
+      history.replaceState(null, "", url);
+    }));
+
+  return { t, get lang() { return lang; }, onChange: (fn) => listeners.push(fn) };
+})();
+
+/* ---------- Reveal on scroll (with stagger between siblings) ---------- */
+(() => {
+  const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach((el) => el.classList.add("is-in"));
+    return;
+  }
+  // stagger elements that share a parent
+  const groups = new Map();
+  els.forEach((el) => {
+    const i = groups.get(el.parentElement) || 0;
+    el.style.setProperty("--d", `${Math.min(i, 6) * 0.07}s`);
+    groups.set(el.parentElement, i + 1);
+  });
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }),
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+  );
+  els.forEach((el) => io.observe(el));
+})();
+
+/* ---------- Replay the section icon's mini animation on hover ---------- */
+(() => {
+  if (reduceMotion) return;
+  document.querySelectorAll(".section__title").forEach((title) => {
+    const icon = title.querySelector(".ico--title");
+    if (!icon) return;
+    let busy = false;
+    title.addEventListener("mouseenter", () => {
+      if (busy || !title.classList.contains("is-in")) return;
+      busy = true;
+      icon.style.animation = "none";
+      void icon.offsetWidth;            // restart the CSS animation
+      icon.style.animation = "";
+      icon.style.animationDelay = "0s";
+      icon.addEventListener("animationend", () => { busy = false; }, { once: true });
+    });
+  });
+})();
+
+/* ---------- Count-up stats ---------- */
+(() => {
+  const nums = document.querySelectorAll("[data-count]");
+  const run = (el) => {
+    const target = +el.dataset.count;
+    if (reduceMotion) { el.textContent = target; return; }
+    const dur = 1400, t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+  }), { threshold: 0.6 });
+  nums.forEach((n) => io.observe(n));
+})();
+
+/* ---------- Smooth accordions on <details> ---------- */
+(() => {
+  document.querySelectorAll("details.item").forEach((d) => {
+    // index each timeline step so the CSS can stagger dots and lines
+    d.querySelectorAll(".timeline li").forEach((li, i) => li.style.setProperty("--i", i));
+    if (d.open) d.classList.add("is-open");
+    const body = d.querySelector(".item__body");
+    d.querySelector("summary").addEventListener("click", (ev) => {
+      ev.preventDefault();
+      if (d.open) {
+        d.classList.remove("is-open");
+        if (reduceMotion) { d.open = false; return; }
+        const done = (e) => {
+          if (e.propertyName !== "grid-template-rows") return;
+          body.removeEventListener("transitionend", done);
+          if (!d.classList.contains("is-open")) d.open = false;
+        };
+        body.addEventListener("transitionend", done);
+      } else {
+        d.open = true;
+        requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("is-open")));
+      }
+    });
+  });
+})();
+
+/* ---------- Typewriter: job titles type, pause, erase, next ---------- */
+(() => {
+  const el = document.querySelector(".typed");
+  if (!el) return;
+  let roles = I18N.t("roles");
+  // Screen readers get the full list once instead of the animation
+  const line = el.closest(".profile__role");
+  line.setAttribute("aria-label", roles.join(", "));
+  el.textContent = roles[0];
+
+  // Reserve the height of the tallest title so the buttons below never jump,
+  // even when a long title wraps onto two lines. Re-measured on resize.
+  const reserve = () => {
+    const current = el.textContent;
+    line.style.removeProperty("--role-h");
+    let max = 0;
+    roles.forEach((r) => { el.textContent = r; max = Math.max(max, line.offsetHeight); });
+    el.textContent = current;
+    line.style.setProperty("--role-h", `${max}px`);
+  };
+  reserve();
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(reserve, 120); });
+  document.fonts?.ready.then(reserve);
+
+  const TYPE = 75, ERASE = 40, HOLD = 1800, GAP = 350;
+  let r = 0, i = roles[0].length, erasing = true;
+
+  // Switching language restarts the list in the new language
+  I18N.onChange(() => {
+    roles = I18N.t("roles");
+    line.setAttribute("aria-label", roles.join(", "));
+    r = 0; i = roles[0].length; erasing = true;
+    el.textContent = roles[0];
+    reserve();
+  });
+
+  if (reduceMotion) return;
+  const step = () => {
+    const word = roles[r];
+    if (erasing) {
+      i--;
+      el.textContent = word.slice(0, i);
+      if (i === 0) { erasing = false; r = (r + 1) % roles.length; return setTimeout(step, GAP); }
+      return setTimeout(step, ERASE);
+    }
+    i++;
+    el.textContent = roles[r].slice(0, i);
+    if (i === roles[r].length) { erasing = true; return setTimeout(step, HOLD); }
+    setTimeout(step, TYPE);
+  };
+  setTimeout(step, HOLD + 600); // first title is already shown on load
+})();
+
+/* ---------- Contact form ---------- */
+(() => {
+  const form = document.getElementById("contact-form");
+  const note = form.querySelector(".form__note");
+  const btn = form.querySelector("button[type=submit]");
+  const setNote = (msg, cls) => { note.textContent = msg; note.className = `form__note ${cls || ""}`; };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    let valid = true;
+    form.querySelectorAll("[required]").forEach((f) => {
+      const ok = f.checkValidity() && f.value.trim() !== "";
+      f.closest(".field").classList.toggle("is-invalid", !ok);
+      if (!ok) valid = false;
+    });
+    if (!valid) { setNote(I18N.t("form.err"), "err"); return; }
+
+    const data = Object.fromEntries(new FormData(form));
+
+    if (!FORM_ENDPOINT) {
+      const subject = `${data.topic} — ${I18N.t("form.from")} ${data.name}`;
+      const body = `${data.message}\n\n— ${data.name} (${data.email})`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setNote(I18N.t("form.okMail"), "ok");
+      return;
+    }
+
+    btn.disabled = true;
+    setNote(I18N.t("form.sending"));
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, _subject: `${data.topic} — ${I18N.t("form.from")} ${data.name}` }),
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      setNote(I18N.t("form.okSent"), "ok");
+    } catch {
+      setNote(`${I18N.t("form.fail")} ${CONTACT_EMAIL}.`, "err");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  form.addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("is-invalid"));
+})();

@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Working originals (CV PDFs, raw photos, logo sources, internal documents).
+# Not used by the site and may contain private data — kept locally only.
+assets_src/
+
+# Local tooling (preview server config)
+.claude/
