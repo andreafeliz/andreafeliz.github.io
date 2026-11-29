@@ -29,7 +29,7 @@
 
   <!-- Fonts are self-hosted (no requests to Google) -->
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=0.3.2">
+  <link rel="stylesheet" href="styles.css?v=0.3.9">
 
   <script type="application/ld+json">
   {
@@ -68,17 +68,19 @@
           <span class="typed" data-roles='["Graphic Designer","Videographer","Content Designer","Motion Graphics Artist","Drone Pilot"]'>Graphic Designer</span><span class="caret" aria-hidden="true">|</span>
         </p>
 
-        <ul class="profile__meta">
-          <li><span class="ico" style="--src:url(assets/icons/phone-call.svg)"></span><a href="tel:+34669010255">+34 669 010 255</a></li>
-          <li><span class="ico" style="--src:url(assets/icons/marker.svg)"></span><span data-i18n="location">Vienna, Austria</span></li>
-          <li><span class="ico" style="--src:url(assets/icons/language-exchange.svg)"></span><span data-i18n="languages">Spanish &amp; Galician (native)<br>German C1 <span class="sep" aria-hidden="true">•</span> English C1</span></li>
-        </ul>
+        <div class="profile__contact">   <!-- details + button share one width -->
+          <ul class="profile__meta">
+            <li><span class="ico" style="--src:url(assets/icons/phone-call.svg)"></span><a href="tel:+34669010255">+34 669 010 255</a></li>
+            <li><span class="ico" style="--src:url(assets/icons/marker.svg)"></span><span data-i18n="location">Vienna, Austria</span></li>
+            <li><span class="ico" style="--src:url(assets/icons/language-exchange.svg)"></span><span data-i18n="languages">Spanish &amp; Galician (native)<br>German C1 <span class="sep" aria-hidden="true">•</span> English C1</span></li>
+          </ul>
 
-        <div class="cta">
-          <a class="btn btn--accent" href="mailto:hello@andreafeliz.eu">
-            <span class="ico" style="--src:url(assets/icons/envelope.svg)"></span>
-            <span data-i18n="cta">Let’s talk!</span>
-          </a>
+          <div class="cta">
+            <a class="btn btn--accent" href="mailto:hello@andreafeliz.eu">
+              <span class="ico" style="--src:url(assets/icons/envelope.svg)"></span>
+              <span data-i18n="cta">Let’s talk!</span>
+            </a>
+          </div>
         </div>
       </div>
     </aside>
@@ -94,9 +96,7 @@
         </h2>
         <p class="reveal" data-i18n="about.p1">
           I’m Andrea, a videographer and graphic designer based in Vienna. For seven years I’ve made
-          <strong>video, motion graphics, photography and brand identities</strong>: first as an audiovisual producer at
-          Betmedia, then leading the production team at Btrading Media, and later as a freelancer. Since 2025 I’ve been
-          a Personal Stylist at Swarovski, looking after my own portfolio of clients.
+          <strong>video, motion graphics, photography and brand identities</strong>.
         </p>
         <p class="reveal" data-i18n="about.p2">
           As a freelancer, the campaigns I worked on reached <strong>10M accounts</strong> with a
@@ -408,7 +408,7 @@
     </main>
   </div>
 
-  <script src="i18n-de.js?v=0.2"></script>
+  <script src="i18n-de.js?v=0.3.5"></script>
   <script src="script.js?v=0.2.3"></script>
 </body>
 </html>

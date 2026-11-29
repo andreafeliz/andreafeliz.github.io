@@ -18,7 +18,7 @@ window.I18N_DE = {
 
   /* about */
   "about.title": "Hallo!",
-  "about.p1": "Ich bin Andrea, Videografin und Grafikdesignerin in Wien. Sieben Jahre lang habe ich <strong>Videos, Motion Graphics, Fotografie und Markenidentitäten</strong> gestaltet: zuerst als audiovisuelle Produzentin bei Betmedia, dann als Leiterin des Produktionsteams bei Btrading Media und später freiberuflich. Seit 2025 bin ich Personal Stylist bei Swarovski und betreue dort mein eigenes Kundenportfolio.",
+  "about.p1": "Ich bin Andrea, Videografin und Grafikdesignerin in Wien. Sieben Jahre lang habe ich <strong>Videos, Motion Graphics, Fotografie und Markenidentitäten</strong> gestaltet.",
   "about.p2": "Als Freelancerin haben die Kampagnen, an denen ich gearbeitet habe, <strong>10 Mio. Accounts</strong> erreicht – mit einer <strong>Engagement-Rate von 5,8 %</strong> (Branchendurchschnitt: 2,24 %). Außerdem bin ich zertifizierte Drohnenpilotin und arbeite auf Deutsch, Englisch und Spanisch.",
   "about.p3": "Bei Swarovski habe ich gelernt, ein Publikum im direkten Kontakt zu lesen und eine Marke zum Erlebnis zu machen. Jetzt, wo ich fließend Deutsch spreche, möchte ich das in ein <strong>kreatives Team</strong> einbringen und wieder in der <strong>Kommunikation</strong> arbeiten.",
   "brands.title": "Marken, mit denen ich gearbeitet habe",
